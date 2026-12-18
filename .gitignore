@@ -1,0 +1,19 @@
+# Personal data and generated artifacts — never commit these.
+data/
+output/
+model/
+model2/
+snapshots/
+*.npy
+*.npz
+*.jsonl
+*.csv
+*.tsv
+*.onnx
+*.log
+*watch_state*.md
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc

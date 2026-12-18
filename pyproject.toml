@@ -1,0 +1,32 @@
+[project]
+name = "chrome-history-clustering"
+version = "0.1.0"
+description = "Embed Chrome/YouTube history with EmbeddingGemma, cluster it (PCA -> kNN/SNN -> Leiden), and explore it with UMAP"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "leidenalg>=0.11.0",
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
+    "python-igraph>=0.11.0",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.14.0",
+    "tokenizers>=0.23.3",
+    "trafilatura>=2.4.0",
+    "umap-learn>=0.6.0",
+]
+
+[project.optional-dependencies]
+# scripts/train_sae.py only
+sae = ["torch>=2.5.0"]
+# scripts/fetch_subtitles_ytdlp.py shells out to yt-dlp
+subtitles = ["yt-dlp>=2025.1.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scripts"]
